@@ -135,7 +135,9 @@
   .passo:nth-child(3) .n{background:#FFD8CF}
   .passo h3{font-size:var(--t-2);margin:6px 0 4px}
   .passo p{color:var(--texto-suave)}
-  .figura{margin:40px auto 0;max-width:300px}
+  .foto-papel{width:100%;height:auto;margin:22px 0 8px;border-radius:22px;border:6px solid var(--papel);box-shadow:var(--sombra-papel);transform:rotate(-1deg)}
+  .figura{margin:40px auto 0;max-width:340px}
+  .figura img{border-radius:18px;box-shadow:var(--sombra-papel)}
   .figura img{width:100%;height:auto}
   .figura figcaption{font-size:.95rem;color:var(--texto-suave);margin-top:10px;text-align:center}
 
@@ -366,6 +368,11 @@
   <section class="bloco" aria-labelledby="como-t" style="padding-top:8px">
     <div class="wrap">
       <h2 id="como-t">Como funciona</h2>
+      <picture>
+        <source srcset="images/mae-e-filha.webp" type="image/webp">
+        <img class="foto-papel" src="images/mae-e-filha.jpg" width="800" height="800" loading="lazy" decoding="async"
+             alt="Ilustração de mãe e filha no sofá: a menina escolhe a cor da pele, do cabelo e a roupa da boneca no tablet, enquanto a impressora ao lado imprime a boneca">
+      </picture>
       <ol class="passos">
         <li class="passo">
           <span class="n" aria-hidden="true">1</span>
@@ -381,9 +388,12 @@
         </li>
       </ol>
       <figure class="figura">
-        <img src="images/folha-impressa.svg" width="300" height="360" loading="lazy"
-             alt="Exemplo de folha A4 impressa: a boneca Laurinha, três roupinhas com abas de encaixe e acessórios, com linhas tracejadas para recortar">
-        <figcaption>Uma folha A4 comum. É só recortar e brincar.</figcaption>
+        <picture>
+        <source srcset="images/bonecas-recortadas.webp" type="image/webp">
+        <img src="images/bonecas-recortadas.jpg" width="800" height="1035" loading="lazy" decoding="async"
+             alt="Três bonecas de papel recortadas, de tons de pele e cabelos diferentes, com vestidos, saia, camiseta, coroa e bolsinha de papel com abas de encaixe, ao lado de uma tesoura infantil">
+      </picture>
+        <figcaption>Tudo sai numa folha A4 comum. É só recortar e brincar.</figcaption>
       </figure>
     </div>
   </section>
@@ -391,8 +401,11 @@
   <!-- 4. Destaque emocional -->
   <section class="bloco emocional" aria-labelledby="emo-t">
     <div class="wrap">
-      <img class="emo-img" src="images/menina-brincando.svg" width="360" height="300" loading="lazy"
-           alt="Menina sorridente de cabelo cacheado segurando uma boneca de papel igualzinha a ela e dizendo: Mãe, sou eu!">
+      <picture>
+        <source srcset="images/menina-boneca.webp" type="image/webp">
+        <img class="emo-img" src="images/menina-boneca.jpg" width="800" height="800" loading="lazy" decoding="async"
+             alt="Ilustração de uma menina de cabelo cacheado sorrindo e segurando uma boneca de papel igualzinha a ela, com roupinhas para recortar e uma tesoura infantil na mesa">
+      </picture>
       <h2 id="emo-t">Ela vai se ver na boneca.</h2>
       <p>Toda menina merece uma boneca com a cor da pele dela, o cabelo dela, o jeitinho dela. No Ateliê, ela cria uma boneca parecida com ela mesma, com a irmã, com a melhor amiga ou com a família inteira.</p>
       <p>E aí vem o “mãe, olha, sou eu!” quando a boneca sai da impressora.</p>
