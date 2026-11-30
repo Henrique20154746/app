@@ -24,232 +24,243 @@
 
 <style>
   :root{
-    --rosa:#F9C6D3; --rosa-claro:#FDE6EC;
+    --rosa:#F9C6D3; --rosa-claro:#FDE6EC; --rosa-fundo:#FCEFF2;
     --lilas:#CDB4F5; --lilas-claro:#EFE6FD;
     --creme:#FFF8F0; --papel:#FFFFFF;
-    --coral:#FF7A6B; --coral-escuro:#F0604F;
-    --texto:#4A3B3B; --texto-suave:#6B5757;
+    --coral:#FF7A6B; --coral-escuro:#E85F4F;
+    --texto:#4A3B3B; --texto-suave:#6B5757; --linha:rgba(74,59,59,.18);
     --verde:#2E7D5B;
-    --sombra:0 2px 0 rgba(74,59,59,.06), 0 8px 20px -8px rgba(74,59,59,.22);
-    --raio:22px;
+    --sombra-papel:0 1px 0 rgba(74,59,59,.05), 0 10px 24px -12px rgba(74,59,59,.28);
     --titulo:"Fredoka","Baloo 2",system-ui,sans-serif;
     --corpo:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+    /* escala tipográfica (razão ~1.25) */
+    --t-0:.875rem; --t-1:1.0625rem; --t-2:1.25rem; --t-3:1.6rem; --t-4:2rem; --t-5:2.4rem;
   }
   *,*::before,*::after{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--creme);color:var(--texto);
-    font-family:var(--corpo);font-size:17px;line-height:1.6;
-    /* textura sutil de papel */
-    background-image:radial-gradient(rgba(74,59,59,.035) 1px,transparent 1px);
-    background-size:18px 18px;
-  }
-  img,svg{max-width:100%;display:block}
-  h1,h2,h3{font-family:var(--titulo);line-height:1.18;margin:0 0 .5em;font-weight:600;letter-spacing:-.01em}
-  h1{font-size:clamp(1.85rem,7.4vw,2.8rem)}
-  h2{font-size:clamp(1.5rem,6vw,2.1rem)}
-  h3{font-size:1.2rem}
-  p{margin:0 0 1em}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--creme);color:var(--texto);font-family:var(--corpo);font-size:var(--t-1);line-height:1.6}
+  img,svg{display:block;max-width:100%}
+  h1,h2,h3{font-family:var(--titulo);font-weight:600;line-height:1.15;margin:0;letter-spacing:-.005em;text-wrap:balance}
+  p{margin:0}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--texto);outline-offset:3px;border-radius:8px}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 
   .wrap{max-width:560px;margin:0 auto;padding:0 16px}
-  section{padding:44px 0}
-  .center{text-align:center}
-  .destaque{background:linear-gradient(transparent 58%,var(--rosa) 58%);padding:0 .12em}
-  .eyebrow{display:inline-flex;align-items:center;gap:6px;font-family:var(--titulo);font-weight:600;font-size:.88rem;
-    color:var(--texto);background:var(--lilas-claro);border:1.5px dashed var(--lilas);padding:4px 14px;border-radius:999px;margin-bottom:14px}
+  .bloco{padding:56px 0}
+  .bloco > .wrap > h2{font-size:var(--t-4);margin-bottom:12px}
+  .lead{color:var(--texto-suave);max-width:34em}
 
   /* ---------- Barra de progresso ---------- */
-  .progresso{background:var(--papel);border-bottom:2px dashed var(--rosa);padding:12px 0 14px;position:relative;z-index:2}
-  .progresso strong{display:block;font-family:var(--titulo);font-weight:600;font-size:.98rem;line-height:1.35;text-align:center}
-  .barra{height:10px;background:var(--rosa-claro);border-radius:999px;margin:10px auto 8px;overflow:hidden;max-width:420px}
-  .barra span{display:block;height:100%;width:100%;
-    background:repeating-linear-gradient(-45deg,var(--coral) 0 10px,#FF9A8E 10px 20px);border-radius:999px}
-  .progresso small{display:block;text-align:center;font-size:.85rem;color:var(--texto-suave);font-weight:700}
-
-  /* ---------- Papel / cartões ---------- */
-  .papel{background:var(--papel);border-radius:var(--raio);box-shadow:var(--sombra);position:relative}
-  .picote{position:relative}
-  .picote::after{ /* linha de recorte tracejada por dentro */
-    content:"";position:absolute;inset:9px;border:2px dashed rgba(74,59,59,.16);border-radius:calc(var(--raio) - 7px);pointer-events:none}
-  /* borda serrilhada (papel picotado) */
-  .serrilha-baixo{position:relative}
-  .serrilha-baixo::before{content:"";position:absolute;left:0;right:0;bottom:-11px;height:12px;
-    background:radial-gradient(circle at 10px -2px,transparent 9px,var(--bg-serrilha,#fff) 9.5px) repeat-x;background-size:20px 12px}
+  .progresso{background:var(--papel);padding:12px 0;border-bottom:2px dashed var(--rosa);text-align:center}
+  .progresso strong{display:block;font-family:var(--titulo);font-weight:600;font-size:.95rem;line-height:1.35}
+  .barra{height:8px;background:var(--rosa-claro);border-radius:999px;margin:9px auto 7px;max-width:360px;overflow:hidden}
+  .barra span{display:block;height:100%;width:100%;background:var(--coral);border-radius:999px}
+  .progresso small{display:block;font-size:var(--t-0);font-weight:700;color:var(--texto-suave)}
 
   /* ---------- Botões ---------- */
   .btn{
-    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;
-    padding:16px 20px;border:0;border-radius:18px;cursor:pointer;text-decoration:none;text-align:center;
-    font-family:var(--titulo);font-weight:700;font-size:1.16rem;line-height:1.2;letter-spacing:.01em;
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:16px 20px;
+    border:0;border-radius:18px;cursor:pointer;text-decoration:none;text-align:center;
+    font-family:var(--titulo);font-weight:700;font-size:1.15rem;line-height:1.2;
     background:var(--coral);color:var(--texto);
-    box-shadow:0 5px 0 var(--coral-escuro),0 12px 22px -8px rgba(240,96,79,.55);
-    transition:transform .12s ease,box-shadow .12s ease;-webkit-tap-highlight-color:transparent
+    box-shadow:0 5px 0 var(--coral-escuro);transition:transform .1s ease,box-shadow .1s ease;
+    -webkit-tap-highlight-color:transparent
   }
-  .btn:hover{transform:translateY(-1px)}
-  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--coral-escuro),0 4px 10px -6px rgba(240,96,79,.55)}
-  .btn svg{flex:none}
-  .pulse{animation:pulse 2.4s ease-in-out infinite}
-  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
-  .link-nao{display:block;margin:18px auto 0;padding:10px 6px;background:none;border:0;cursor:pointer;
-    font-family:var(--corpo);font-size:.95rem;color:var(--texto-suave);text-decoration:underline;text-underline-offset:3px;text-align:center;max-width:340px;line-height:1.4}
+  .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--coral-escuro)}
+  .link-nao{display:block;margin:16px auto 0;padding:10px 6px;background:none;border:0;cursor:pointer;
+    font:inherit;font-size:.95rem;line-height:1.4;color:var(--texto-suave);text-decoration:underline;text-underline-offset:3px;text-align:center;max-width:330px}
   .link-nao:hover{color:var(--texto)}
-  .seguro{display:flex;justify-content:center;align-items:center;gap:6px;font-size:.84rem;color:var(--texto-suave);margin-top:12px;font-weight:700}
+  .nota{margin-top:12px;font-size:var(--t-0);font-weight:700;color:var(--texto-suave);text-align:center}
 
   /* ---------- Hero ---------- */
-  .hero{padding-top:30px;text-align:center;overflow:hidden}
-  .hero h1 em{font-style:normal;color:#B8405C}
-  .hero .sub{font-size:1.08rem;color:var(--texto-suave);margin-bottom:24px}
-  .mockup-area{position:relative;margin:6px auto 24px;max-width:360px}
-  .mockup-area .blob{position:absolute;inset:8% -6% 4%;background:var(--lilas-claro);border-radius:46% 54% 50% 50%/55% 48% 52% 45%;z-index:0}
-  .mockup-area svg.phone{position:relative;z-index:1;margin:0 auto;width:72%;filter:drop-shadow(0 18px 24px rgba(74,59,59,.22))}
-  .deco{position:absolute;z-index:2;pointer-events:none}
-  .deco.s1{top:4%;left:2%;width:30px}
-  .deco.s2{top:22%;right:0;width:22px}
-  .deco.s3{bottom:12%;left:4%;width:20px}
-  .deco.tes{bottom:4%;right:2%;width:54px;transform:rotate(-18deg)}
-  .float{animation:flutua 4s ease-in-out infinite}
-  @keyframes flutua{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(8deg)}}
+  .hero{padding:32px 0 52px}
+  .hero-grid{display:grid;gap:26px}
+  .hero-texto{text-align:center}
+  .hero h1{font-size:clamp(2rem,8.6vw,var(--t-5));margin-bottom:14px}
+  .hero .sub{font-size:1.1rem;color:var(--texto-suave);max-width:28em;margin:0 auto}
+  .hero-cta{max-width:460px;margin:0 auto;width:100%}
 
-  .hero-img{position:relative;z-index:1;width:100%;height:auto;margin:0 auto}
-  .figura{margin:30px auto 0;max-width:300px;text-align:center}
+  /* Ateliê interativo dentro do celular */
+  .celular{
+    width:min(318px,100%);margin:0 auto;padding:11px;border-radius:40px;background:var(--texto);
+    box-shadow:0 24px 40px -22px rgba(74,59,59,.55)
+  }
+  .tela{background:var(--creme);border-radius:30px;padding:14px 14px 16px;position:relative}
+  .tela::before{content:"";display:block;width:58px;height:12px;border-radius:6px;background:var(--texto);margin:-4px auto 10px}
+  .app-topo{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;padding:0 2px}
+  .app-topo b{font-family:var(--titulo);font-weight:600;font-size:1.02rem}
+  .app-topo span{font-size:.74rem;font-weight:800;color:var(--texto);background:var(--lilas-claro);padding:2px 9px;border-radius:999px}
+  .palco{
+    position:relative;height:196px;border-radius:20px;background:var(--papel);
+    border:2px dashed var(--rosa);display:grid;place-items:center;overflow:hidden
+  }
+  .palco svg{height:176px;width:auto;filter:drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 6px rgba(74,59,59,.18))}
+  .palco svg.pop{animation:pop .32s ease-out}
+  @keyframes pop{0%{transform:scale(.94) rotate(-2deg)}60%{transform:scale(1.04) rotate(1deg)}100%{transform:none}}
+  .controles{margin-top:12px;display:grid;gap:9px}
+  .controles fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:62px 1fr;align-items:center;gap:6px}
+  .controles legend{float:left;font-size:.8rem;font-weight:800;padding:0}
+  .opcoes{display:flex;gap:6px;flex-wrap:wrap}
+  .opcoes input{position:absolute;opacity:0;width:1px;height:1px}
+  .opcoes label{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .cor{display:block;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--texto);transition:transform .15s}
+  .opcoes input:checked + .cor{box-shadow:0 0 0 3px var(--creme),0 0 0 5.5px var(--texto);transform:scale(1.04)}
+  .opcoes input:focus-visible + .cor,.opcoes input:focus-visible + .chip{outline:3px solid var(--coral);outline-offset:3px}
+  .chip{display:block;font-size:.78rem;font-weight:800;padding:5px 10px;border-radius:999px;border:1.5px solid var(--texto);background:var(--papel)}
+  .opcoes input:checked + .chip{background:var(--rosa)}
+
+  /* SVG da boneca (cores controladas por variáveis) */
+  .boneca{--pele:#C68A62;--cabelo:#3B2A24;--roupa:#F9C6D3}
+  .boneca .p{fill:var(--pele);transition:fill .25s}
+  .boneca .ps{stroke:var(--pele);transition:stroke .25s}
+  .boneca .c{fill:var(--cabelo);transition:fill .25s}
+  .boneca .r{fill:var(--roupa);transition:fill .25s}
+  .boneca [data-estilo]{display:none}
+  .boneca[data-penteado="cacheado"] [data-estilo="cacheado"],
+  .boneca[data-penteado="liso"] [data-estilo="liso"],
+  .boneca[data-penteado="chiquinhas"] [data-estilo="chiquinhas"],
+  .boneca[data-penteado="coque"] [data-estilo="coque"]{display:inline}
+
+  /* ---------- Como funciona: linha de recorte ---------- */
+  .passos{list-style:none;margin:28px 0 0;padding:0;position:relative}
+  .passos::before{ /* a linha tracejada que liga os passos */
+    content:"";position:absolute;left:27px;top:14px;bottom:30px;border-left:2.5px dashed var(--texto);opacity:.35
+  }
+  .passo{position:relative;display:grid;grid-template-columns:56px 1fr;gap:16px;padding-bottom:30px}
+  .passo:last-child{padding-bottom:0}
+  .passo .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;position:relative;z-index:1;
+    font-family:var(--titulo);font-weight:700;font-size:1.45rem;border:2px solid var(--texto)}
+  .passo:nth-child(1) .n{background:var(--rosa)}
+  .passo:nth-child(2) .n{background:var(--lilas)}
+  .passo:nth-child(3) .n{background:#FFD8CF}
+  .passo h3{font-size:var(--t-2);margin:6px 0 4px}
+  .passo p{color:var(--texto-suave)}
+  .figura{margin:40px auto 0;max-width:300px}
   .figura img{width:100%;height:auto}
-  .figura figcaption{font-size:.95rem;color:var(--texto-suave);margin-top:6px;font-weight:600}
-  .emo-img{width:100%;max-width:400px;height:auto;margin:0 auto 26px;border-radius:28px;box-shadow:var(--sombra)}
-  .disp-img{width:100%;max-width:440px;height:auto;margin:18px auto 0}
-
-  /* ---------- Passos ---------- */
-  .passos{display:grid;gap:18px;margin-top:26px;counter-reset:p}
-  .passo{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;padding:20px 18px}
-  .passo .icone{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;position:relative}
-  .passo:nth-child(1) .icone{background:var(--rosa-claro)}
-  .passo:nth-child(2) .icone{background:var(--lilas-claro)}
-  .passo:nth-child(3) .icone{background:#FFE7DF}
-  .passo .num{position:absolute;top:-4px;left:-4px;width:26px;height:26px;border-radius:50%;background:var(--texto);color:#fff;
-    font-family:var(--titulo);font-weight:700;font-size:.9rem;display:grid;place-items:center}
-  .passo h3{margin:0 0 4px}
-  .passo p{margin:0;font-size:.97rem;color:var(--texto-suave)}
-  .passo:nth-child(odd){transform:rotate(-.6deg)} .passo:nth-child(even){transform:rotate(.6deg)}
+  .figura figcaption{font-size:.95rem;color:var(--texto-suave);margin-top:10px;text-align:center}
 
   /* ---------- Emocional ---------- */
-  .emocional{background:var(--rosa-claro);position:relative}
+  .emocional{background:var(--rosa-fundo);position:relative}
   .emocional::before,.emocional::after{content:"";position:absolute;left:0;right:0;height:14px;
-    background:radial-gradient(circle at 10px 14px,var(--rosa-claro) 9px,transparent 9.5px) repeat-x;background-size:20px 14px}
+    background:radial-gradient(circle at 10px 14px,var(--rosa-fundo) 9px,transparent 9.5px) repeat-x;background-size:20px 14px}
   .emocional::before{top:-13px}
   .emocional::after{bottom:-13px;transform:scaleY(-1)}
-  .trio{display:flex;justify-content:center;gap:4px;margin:6px auto 22px;max-width:320px}
-  .trio svg{width:33%}
-  .citacao{font-family:var(--titulo);font-weight:600;font-size:1.22rem;line-height:1.35;text-align:center;
-    background:var(--papel);border-radius:18px;padding:20px 18px;margin:24px 0 0;box-shadow:var(--sombra);position:relative}
-  .fita{position:absolute;top:-12px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-3deg);
-    background:rgba(205,180,245,.75);border-radius:3px}
+  .emo-img{width:100%;max-width:420px;height:auto;margin:0 auto 30px;border-radius:28px;transform:rotate(-1.2deg);box-shadow:var(--sombra-papel)}
+  .emocional h2{font-size:var(--t-5)!important}
+  .emocional p + p{margin-top:12px}
+  .bilhete{
+    margin:30px auto 0;max-width:420px;padding:22px 20px 20px;background:var(--papel);border-radius:6px;
+    font-family:var(--titulo);font-weight:600;font-size:1.3rem;line-height:1.3;text-align:center;
+    transform:rotate(1deg);box-shadow:var(--sombra-papel);position:relative
+  }
+  .bilhete::before{content:"";position:absolute;top:-12px;left:50%;width:88px;height:24px;transform:translateX(-50%) rotate(-4deg);background:rgba(205,180,245,.8)}
 
-  /* ---------- Lista ---------- */
-  .lista{list-style:none;margin:22px 0 0;padding:22px 18px}
-  .lista li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:12px 0;border-bottom:1.5px dashed rgba(74,59,59,.14)}
-  .lista li:last-child{border-bottom:0}
-  .lista .ck{width:30px;height:30px;border-radius:50%;background:var(--lilas);display:grid;place-items:center;margin-top:1px}
-  .lista b{font-family:var(--titulo);font-weight:600}
+  /* ---------- Comprovante: o que você recebe ---------- */
+  .disp-img{width:100%;max-width:440px;height:auto;margin:22px auto 6px}
+  .comprovante{
+    margin-top:22px;background:var(--papel);padding:22px 20px 30px;border-radius:14px 14px 0 0;position:relative;
+    box-shadow:var(--sombra-papel)
+  }
+  .comprovante::after{ /* borda serrilhada de papel destacado */
+    content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;
+    background:linear-gradient(-45deg,transparent 8px,var(--papel) 0) 0 0/16px 12px repeat-x,
+               linear-gradient(45deg,transparent 8px,var(--papel) 0) 0 0/16px 12px repeat-x;
+  }
+  .comprovante-topo{display:flex;justify-content:space-between;gap:12px;font-size:var(--t-0);font-weight:800;color:var(--texto-suave);
+    padding-bottom:12px;border-bottom:2px dashed var(--linha)}
+  .itens{list-style:none;margin:0;padding:0}
+  .itens li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:13px 0;border-bottom:1.5px dashed var(--linha)}
+  .itens li:last-child{border-bottom:0;padding-bottom:0}
+  .ck{width:28px;height:28px;border-radius:50%;background:var(--lilas);display:grid;place-items:center;margin-top:1px}
+  .itens b{font-family:var(--titulo);font-weight:600}
 
   /* ---------- Depoimentos ---------- */
-  .depos{display:grid;gap:16px;margin-top:22px}
-  .depo{padding:20px 18px;border:2px dashed var(--lilas);background:#FFFDFB;border-radius:18px}
-  .depo .placeholder{background:var(--lilas-claro);border-radius:10px;padding:16px;font-weight:800;text-align:center;color:var(--texto)}
-  .depo .autor{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.92rem;color:var(--texto-suave)}
-  .depo .avatar{width:40px;height:40px;border-radius:50%;background:var(--rosa);flex:none;display:grid;place-items:center;font-weight:800;color:var(--texto)}
+  .depos{display:grid;gap:14px;margin-top:22px}
+  .depo{margin:0;padding:18px;border:2px dashed var(--lilas);border-radius:16px;background:#FFFDFB}
+  .depo blockquote{margin:0;background:var(--lilas-claro);border-radius:10px;padding:16px;font-weight:800;text-align:center}
+  .depo figcaption{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.92rem;color:var(--texto-suave)}
+  .avatar{width:38px;height:38px;border-radius:50%;background:var(--rosa);flex:none}
 
   /* ---------- Preço ---------- */
-  .preco-card{padding:34px 20px 26px;text-align:center;border:3px solid var(--rosa);margin-top:8px}
-  .preco-card .produto{font-family:var(--titulo);font-weight:600;font-size:1.12rem;margin:0 0 14px}
-  .selo-topo{position:absolute;top:-17px;left:50%;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;
-    background:var(--lilas);color:var(--texto);font-family:var(--titulo);font-weight:700;font-size:.9rem;padding:6px 16px;border-radius:999px;box-shadow:var(--sombra)}
-  .de{font-size:1.05rem;color:var(--texto-suave);margin:0}
+  .preco{
+    position:relative;text-align:center;background:var(--papel);border-radius:26px;padding:38px 20px 24px;
+    border:3px solid var(--texto);box-shadow:8px 8px 0 var(--rosa)
+  }
+  .preco .faixa{position:absolute;top:-16px;left:50%;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;
+    background:var(--lilas);font-family:var(--titulo);font-weight:600;font-size:.92rem;padding:5px 16px;border-radius:999px;border:2px solid var(--texto)}
+  .preco h2{font-size:var(--t-2);margin-bottom:14px}
+  .de{color:var(--texto-suave)}
   .de s{text-decoration-thickness:2px;text-decoration-color:#B8405C}
-  .por{font-family:var(--titulo);font-weight:700;line-height:1;margin:6px 0 4px;font-size:1.05rem}
-  .por .valor{display:block;font-size:4.2rem;letter-spacing:-.03em}
-  .por .valor sup{font-size:.4em;vertical-align:.95em;margin-right:4px}
-  .selo-pag{display:inline-flex;align-items:center;gap:6px;background:#E8F5EE;color:var(--verde);border:1.5px dashed #9FD1B7;
-    font-weight:800;font-size:.92rem;padding:6px 14px;border-radius:999px;margin:10px 0 22px}
-  .economia{font-size:.92rem;color:var(--texto-suave);margin:-10px 0 18px}
+  .valor{font-family:var(--titulo);font-weight:700;font-size:4.4rem;line-height:1;letter-spacing:-.03em;margin:4px 0 0}
+  .valor sup{font-size:.36em;vertical-align:1.1em;margin-right:4px;letter-spacing:0}
+  .selo-pag{display:inline-block;background:#E8F5EE;color:var(--verde);border:1.5px dashed #9FD1B7;
+    font-weight:800;font-size:.92rem;padding:6px 14px;border-radius:999px;margin:14px 0 22px}
 
   /* ---------- Garantia ---------- */
-  .garantia{display:grid;grid-template-columns:104px 1fr;gap:16px;align-items:center;padding:22px 18px}
-  .garantia h2{font-size:1.3rem;margin-bottom:6px}
-  .garantia p{margin:0;font-size:.97rem}
+  .garantia{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+  .garantia h2{font-size:var(--t-2);margin-bottom:6px}
+  .garantia p{font-size:.98rem}
 
   /* ---------- FAQ ---------- */
-  .faq{margin-top:22px;display:grid;gap:12px}
-  .faq details{background:var(--papel);border-radius:16px;box-shadow:var(--sombra);overflow:hidden}
-  .faq summary{list-style:none;cursor:pointer;padding:18px 54px 18px 18px;position:relative;font-family:var(--titulo);font-weight:600;font-size:1.06rem;min-height:56px}
+  .faq{margin-top:20px;border-top:2px dashed var(--linha)}
+  .faq details{border-bottom:2px dashed var(--linha)}
+  .faq summary{list-style:none;cursor:pointer;padding:18px 48px 18px 0;position:relative;font-family:var(--titulo);font-weight:600;font-size:1.08rem}
   .faq summary::-webkit-details-marker{display:none}
-  .faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;
-    background:var(--rosa-claro);display:grid;place-items:center;font-size:1.3rem;line-height:1;transition:transform .2s}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;
+    background:var(--rosa-claro);display:grid;place-items:center;font-size:1.3rem;line-height:1}
   .faq details[open] summary::after{content:"−";background:var(--lilas)}
-  .faq .resp{padding:0 18px 18px;color:var(--texto-suave);border-top:1.5px dashed rgba(74,59,59,.12);padding-top:14px}
+  .faq .resp{padding:0 0 18px;color:var(--texto-suave)}
 
-  /* ---------- Rodapé ---------- */
-  footer{padding:30px 0 40px;text-align:center;font-size:.82rem;color:var(--texto-suave)}
+  footer{padding:24px 0 44px;text-align:center;font-size:var(--t-0);color:var(--texto-suave)}
+  footer svg{margin:0 auto 8px}
 
   /* ---------- Modal ---------- */
-  dialog{border:0;padding:0;background:transparent;max-width:min(440px,calc(100vw - 32px));width:100%;color:var(--texto)}
-  dialog::backdrop{background:rgba(74,59,59,.55);backdrop-filter:blur(2px)}
-  .modal{padding:34px 22px 22px;text-align:center;background:var(--creme);border-radius:24px;position:relative;border:3px solid var(--lilas)}
-  .modal h2{font-size:1.6rem}
-  .modal .fechar{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--texto-suave);border-radius:50%}
-  .modal .preco-mini{font-family:var(--titulo);font-weight:700;font-size:3rem;line-height:1;margin:6px 0 4px}
-  .modal .preco-mini sup{font-size:.42em;vertical-align:.9em;margin-right:3px}
-  dialog[open] .modal{animation:entra .25s ease-out}
-  @keyframes entra{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  dialog{border:0;padding:0;background:transparent;max-width:min(430px,calc(100vw - 32px));width:100%;color:var(--texto)}
+  dialog::backdrop{background:rgba(74,59,59,.55)}
+  .modal{padding:34px 22px 20px;text-align:center;background:var(--creme);border-radius:24px;border:3px solid var(--texto);position:relative}
+  .modal h2{font-size:var(--t-3);margin-bottom:10px}
+  .fechar{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:none;font-size:1.6rem;cursor:pointer;color:var(--texto-suave);border-radius:50%}
+  .modal .valor{font-size:3.2rem;margin-top:10px}
+  dialog[open] .modal{animation:entra .22s ease-out}
+  @keyframes entra{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
 
   /* ---------- Telas maiores ---------- */
-  @media (min-width:760px){
-    body{font-size:18px}
+  @media (min-width:900px){
+    body{font-size:1.125rem}
     .wrap{max-width:680px}
-    .passos{grid-template-columns:1fr}
+    .hero .wrap{max-width:1020px}
+    .hero{padding:64px 0 80px}
+    .hero-grid{grid-template-columns:1.1fr .9fr;column-gap:56px;row-gap:0}
+    .hero-texto{align-self:end}
+    .hero-cta{align-self:start}
+    .hero-texto{text-align:left}
+    .hero .sub{margin:0}
+    .hero-cta{margin:32px 0 0}
+    .hero-cta .nota{text-align:left}
+    .hero-palco{grid-row:1 / span 2;grid-column:2}
     .depos{grid-template-columns:repeat(3,1fr)}
-    .wrap.largo{max-width:960px}
+    .depos-wrap{max-width:960px!important}
   }
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    *,*::before,*::after{animation:none!important;transition:none!important}
   }
 </style>
 </head>
 <body>
 
-<!-- SVG reutilizáveis (estrela, tesoura, check) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="estrela" viewBox="0 0 24 24"><path d="M12 2.5l2.6 6.1 6.6.5-5 4.3 1.6 6.5L12 16.4 6.2 19.9l1.6-6.5-5-4.3 6.6-.5z" fill="#FFD66B" stroke="#4A3B3B" stroke-width="1.4" stroke-linejoin="round"/></symbol>
-    <symbol id="brilho" viewBox="0 0 24 24"><path d="M12 1c.8 5.6 2.6 7.6 8 8.5-5.4 1-7.2 2.9-8 8.5-.8-5.6-2.6-7.5-8-8.5 5.4-.9 7.2-2.9 8-8.5z" fill="#CDB4F5" stroke="#4A3B3B" stroke-width="1.3" stroke-linejoin="round"/></symbol>
     <symbol id="tesoura" viewBox="0 0 64 40">
-      <g fill="none" stroke="#4A3B3B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="10" cy="10" r="7" fill="#F9C6D3"/><circle cx="10" cy="30" r="7" fill="#F9C6D3"/>
-        <path d="M16 13l42 17M16 27l42-17"/><circle cx="31" cy="20" r="1.6" fill="#4A3B3B"/>
+      <g fill="none" stroke="#4A3B3B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 13l42 17M16 27l42-17"/><circle cx="10" cy="10" r="7" fill="#F9C6D3"/><circle cx="10" cy="30" r="7" fill="#F9C6D3"/><circle cx="31" cy="20" r="1.8" fill="#4A3B3B"/>
       </g>
     </symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7.5" fill="none" stroke="#4A3B3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="cadeado" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V7.8a4 4 0 018 0v2.7" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-    <symbol id="seta" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <!-- boneca simples reutilizável: cores via CSS vars -->
-    <symbol id="boneca" viewBox="0 0 100 160">
-      <path d="M22 60c-6-30 8-48 28-48s34 18 28 48l-6 26H28z" fill="var(--cabelo)"/>
-      <rect x="44" y="72" width="12" height="12" fill="var(--pele)"/>
-      <path d="M30 86h40l14 52H16z" fill="var(--roupa)" stroke="#4A3B3B" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M30 88l-12 28M70 88l12 28" stroke="var(--pele)" stroke-width="8" stroke-linecap="round"/>
-      <path d="M38 138v16M62 138v16" stroke="var(--pele)" stroke-width="8" stroke-linecap="round"/>
-      <circle cx="50" cy="50" r="24" fill="var(--pele)" stroke="#4A3B3B" stroke-width="2"/>
-      <path d="M26 46c4-16 18-22 30-20 10 2 18 10 18 20-12 0-24-4-32-12-4 6-9 10-16 12z" fill="var(--cabelo)"/>
-      <circle cx="42" cy="53" r="3" fill="#4A3B3B"/><circle cx="58" cy="53" r="3" fill="#4A3B3B"/>
-      <circle cx="36" cy="61" r="4" fill="#FF9FB2" opacity=".6"/><circle cx="64" cy="61" r="4" fill="#FF9FB2" opacity=".6"/>
-      <path d="M44 63q6 5 12 0" fill="none" stroke="#4A3B3B" stroke-width="2.2" stroke-linecap="round"/>
-    </symbol>
   </defs>
 </svg>
 
 <!-- 1. Barra de progresso -->
-<header class="progresso" role="status">
+<header class="progresso">
   <div class="wrap">
     <strong>✅ Pedido confirmado — Passo 2 de 2: Oferta exclusiva para você</strong>
     <div class="barra" role="progressbar" aria-label="Progresso do pedido" aria-valuenow="2" aria-valuemin="1" aria-valuemax="2"><span></span></div>
@@ -258,138 +269,179 @@
 </header>
 
 <main>
-  <!-- 2. Hero -->
+  <!-- 2. Hero com o ateliê interativo -->
   <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow"><svg width="16" height="16" aria-hidden="true"><use href="#brilho"/></svg> Complemento do Mundo de Papel</span>
-      <h1>Espere! Que tal sua filha criar bonecas <em>IGUAIZINHAS</em> a ela?</h1>
-      <p class="sub">Com o <strong>Ateliê da Boneca</strong>, ela monta bonecas ilimitadas — escolhe pele, cabelo, olhos e roupas — e imprime na hora.</p>
-
-      <div class="mockup-area">
-        <div class="blob" aria-hidden="true"></div>
-        <img class="hero-img" src="images/hero-app.svg" width="360" height="410" fetchpriority="high"
-             alt="Celular com o Ateliê da Boneca aberto, montando a boneca Laurinha com pele e cabelo escolhidos, e a mesma boneca já impressa e recortada ao lado">
+    <div class="wrap hero-grid">
+      <div class="hero-texto">
+        <h1>Espere! Que tal sua filha criar bonecas IGUAIZINHAS a ela?</h1>
+        <p class="sub">Com o Ateliê da Boneca, ela monta bonecas ilimitadas — escolhe pele, cabelo, olhos e roupas — e imprime na hora.</p>
       </div>
 
-      <a class="btn pulse" data-link="LINK_UPSELL_37" href="#">
-        SIM, QUERO ADICIONAR AO MEU PEDIDO — R$37
-      </a>
-      <p class="seguro"><svg width="16" height="16" aria-hidden="true"><use href="#cadeado"/></svg> Pagamento único • Sem mensalidade</p>
+      <div class="hero-palco">
+        <div class="celular">
+          <div class="tela">
+            <div class="app-topo"><b>Ateliê da Boneca</b><span>Toque e experimente</span></div>
+            <div class="palco">
+              <svg id="boneca" class="boneca" data-penteado="cacheado" viewBox="0 0 100 160" role="img" aria-label="Boneca de pele morena, cabelo castanho escuro cacheado e vestido rosa">
+                <g data-estilo="cacheado">
+                  <circle class="c" cx="26" cy="42" r="12"/><circle class="c" cx="29" cy="27" r="12"/><circle class="c" cx="39" cy="17" r="12"/><circle class="c" cx="52" cy="13" r="12"/><circle class="c" cx="65" cy="17" r="12"/><circle class="c" cx="74" cy="28" r="12"/><circle class="c" cx="77" cy="43" r="12"/><circle class="c" cx="76" cy="58" r="12"/><circle class="c" cx="24" cy="58" r="12"/><circle class="c" cx="30" cy="66" r="12"/><circle class="c" cx="70" cy="66" r="12"/>
+                </g>
+                <path data-estilo="liso" class="c" d="M24 58c-7-30 6-46 26-46s33 16 26 46l-4 30H28z"/>
+                <g data-estilo="chiquinhas"><circle class="c" cx="19" cy="52" r="12"/><circle class="c" cx="81" cy="52" r="12"/><circle class="c" cx="16" cy="66" r="9"/><circle class="c" cx="84" cy="66" r="9"/></g>
+                <g data-estilo="coque"><circle class="c" cx="50" cy="20" r="13"/><path class="c" d="M26 54c-4-22 8-34 24-34s28 12 24 34z"/></g>
+
+                <path class="ps" d="M33 92l-11 26M67 92l11 26M40 136v14M60 136v14" fill="none" stroke-width="8" stroke-linecap="round"/>
+                <ellipse cx="39" cy="153" rx="7.5" ry="4.2" fill="#4A3B3B"/><ellipse cx="61" cy="153" rx="7.5" ry="4.2" fill="#4A3B3B"/>
+                <rect class="p" x="45" y="70" width="10" height="16"/>
+                <path class="r" d="M35 84h30l17 54H18z" stroke="#4A3B3B" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M42 84q8 8 16 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+                <g fill="#fff" opacity=".75"><circle cx="31" cy="128" r="2.2"/><circle cx="43" cy="130" r="2.2"/><circle cx="57" cy="130" r="2.2"/><circle cx="69" cy="128" r="2.2"/></g>
+                <circle class="p" cx="50" cy="50" r="24" stroke="#4A3B3B" stroke-width="2"/>
+
+                <g data-estilo="cacheado"><circle class="c" cx="36" cy="31" r="8"/><circle class="c" cx="46" cy="27" r="8.5"/><circle class="c" cx="57" cy="27" r="8.5"/><circle class="c" cx="66" cy="32" r="8"/></g>
+                <path data-estilo="liso" class="c" d="M26 48c3-17 17-24 30-22 11 2 19 10 19 22-13 0-25-4-33-12-4 6-9 10-16 12z"/>
+                <g data-estilo="chiquinhas"><path class="c" d="M26 50c0-18 12-26 24-26s24 8 24 26c-10-2-18-8-22-14-5 7-14 12-26 14z"/><circle cx="28" cy="44" r="4.5" fill="#FF7A6B" stroke="#4A3B3B" stroke-width="1.2"/><circle cx="72" cy="44" r="4.5" fill="#FF7A6B" stroke="#4A3B3B" stroke-width="1.2"/></g>
+                <path data-estilo="coque" class="c" d="M26 50c2-16 14-24 26-24 13 0 22 9 22 22-11-1-21-5-27-11-5 6-12 11-21 13z"/>
+
+                <ellipse cx="42" cy="53" rx="3" ry="3.6" fill="#4A3B3B"/><ellipse cx="58" cy="53" rx="3" ry="3.6" fill="#4A3B3B"/>
+                <circle cx="43" cy="51.6" r="1" fill="#fff"/><circle cx="59" cy="51.6" r="1" fill="#fff"/>
+                <circle cx="35.5" cy="61" r="4.2" fill="#FF8FA6" opacity=".55"/><circle cx="64.5" cy="61" r="4.2" fill="#FF8FA6" opacity=".55"/>
+                <path d="M44 63q6 5 12 0" fill="none" stroke="#4A3B3B" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <form class="controles" aria-label="Monte uma boneca de exemplo" onsubmit="return false">
+              <fieldset>
+                <legend>Pele</legend>
+                <div class="opcoes" data-var="--pele">
+                  <label><input type="radio" name="pele" value="#F6D7C3" data-nome="clara"><span class="cor" style="background:#F6D7C3" title="Clara"></span></label>
+                  <label><input type="radio" name="pele" value="#E2B08C" data-nome="média"><span class="cor" style="background:#E2B08C" title="Média"></span></label>
+                  <label><input type="radio" name="pele" value="#C68A62" data-nome="morena" checked><span class="cor" style="background:#C68A62" title="Morena"></span></label>
+                  <label><input type="radio" name="pele" value="#8D5B3F" data-nome="negra"><span class="cor" style="background:#8D5B3F" title="Negra"></span></label>
+                  <label><input type="radio" name="pele" value="#5C3A2A" data-nome="retinta"><span class="cor" style="background:#5C3A2A" title="Retinta"></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Cabelo</legend>
+                <div class="opcoes" data-var="--cabelo">
+                  <label><input type="radio" name="cabelo" value="#F4D27A" data-nome="loiro"><span class="cor" style="background:#F4D27A" title="Loiro"></span></label>
+                  <label><input type="radio" name="cabelo" value="#B5652E" data-nome="ruivo"><span class="cor" style="background:#B5652E" title="Ruivo"></span></label>
+                  <label><input type="radio" name="cabelo" value="#3B2A24" data-nome="castanho escuro" checked><span class="cor" style="background:#3B2A24" title="Castanho escuro"></span></label>
+                  <label><input type="radio" name="cabelo" value="#1F1512" data-nome="preto"><span class="cor" style="background:#1F1512" title="Preto"></span></label>
+                  <label><input type="radio" name="cabelo" value="#CDB4F5" data-nome="lilás"><span class="cor" style="background:#CDB4F5" title="Lilás"></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Penteado</legend>
+                <div class="opcoes" data-penteado>
+                  <label><input type="radio" name="penteado" value="cacheado" checked><span class="chip">Cacheado</span></label>
+                  <label><input type="radio" name="penteado" value="liso"><span class="chip">Liso</span></label>
+                  <label><input type="radio" name="penteado" value="chiquinhas"><span class="chip">Chiquinhas</span></label>
+                  <label><input type="radio" name="penteado" value="coque"><span class="chip">Coque</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>Roupa</legend>
+                <div class="opcoes" data-var="--roupa">
+                  <label><input type="radio" name="roupa" value="#F9C6D3" data-nome="vestido rosa" checked><span class="cor" style="background:#F9C6D3;border-radius:9px" title="Vestido rosa"></span></label>
+                  <label><input type="radio" name="roupa" value="#CDB4F5" data-nome="vestido lilás"><span class="cor" style="background:#CDB4F5;border-radius:9px" title="Vestido lilás"></span></label>
+                  <label><input type="radio" name="roupa" value="#FFD66B" data-nome="vestido amarelo"><span class="cor" style="background:#FFD66B;border-radius:9px" title="Vestido amarelo"></span></label>
+                  <label><input type="radio" name="roupa" value="#9FD1B7" data-nome="vestido verde"><span class="cor" style="background:#9FD1B7;border-radius:9px" title="Vestido verde"></span></label>
+                  <label><input type="radio" name="roupa" value="#FF7A6B" data-nome="vestido coral"><span class="cor" style="background:#FF7A6B;border-radius:9px" title="Vestido coral"></span></label>
+                </div>
+              </fieldset>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn" data-link="LINK_UPSELL_37" href="#">SIM, QUERO ADICIONAR AO MEU PEDIDO — R$37</a>
+        <p class="nota">Pagamento único, sem mensalidade.</p>
+      </div>
     </div>
   </section>
 
   <!-- 3. Como funciona -->
-  <section aria-labelledby="como-t">
+  <section class="bloco" aria-labelledby="como-t" style="padding-top:8px">
     <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">Simples assim</span>
-        <h2 id="como-t">Como funciona</h2>
-      </div>
-      <ol class="passos" style="list-style:none;padding:0;margin-top:26px">
-        <li class="passo papel">
-          <div class="icone" aria-hidden="true">
-            <span class="num">1</span>
-            <svg width="46" height="60" viewBox="0 0 100 160" style="--pele:#E2B08C;--cabelo:#B5652E;--roupa:#FFFFFF"><use href="#boneca"/></svg>
-          </div>
-          <div>
-            <h3>Monte a boneca</h3>
-            <p>Escolha tom de pele, cabelo, olhos e dê um nome.</p>
-          </div>
+      <h2 id="como-t">Como funciona</h2>
+      <ol class="passos">
+        <li class="passo">
+          <span class="n" aria-hidden="true">1</span>
+          <div><h3>Monte a boneca</h3><p>Escolha tom de pele, cabelo, olhos e nome.</p></div>
         </li>
-        <li class="passo papel">
-          <div class="icone" aria-hidden="true">
-            <span class="num">2</span>
-            <svg width="44" height="44" viewBox="0 0 48 48"><path d="M24 6a4 4 0 014 4c0 2-2 3-4 4v3L42 30a3 3 0 01-2 5H8a3 3 0 01-2-5l18-13" fill="none" stroke="#4A3B3B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 35l3 8h14l3-8" fill="#F9C6D3" stroke="#4A3B3B" stroke-width="2.2" stroke-linejoin="round"/></svg>
-          </div>
-          <div>
-            <h3>Vista com o Guarda-Roupa Mágico</h3>
-            <p>Teste os looks na tela antes de imprimir.</p>
-          </div>
+        <li class="passo">
+          <span class="n" aria-hidden="true">2</span>
+          <div><h3>Vista com o Guarda-Roupa Mágico</h3><p>Teste os looks na tela, sem gastar papel.</p></div>
         </li>
-        <li class="passo papel">
-          <div class="icone" aria-hidden="true">
-            <span class="num">3</span>
-            <svg width="46" height="46" viewBox="0 0 48 48"><rect x="13" y="5" width="22" height="13" rx="2" fill="#fff" stroke="#4A3B3B" stroke-width="2.4"/><rect x="5" y="17" width="38" height="17" rx="5" fill="#FF7A6B" stroke="#4A3B3B" stroke-width="2.4"/><rect x="13" y="28" width="22" height="16" rx="2" fill="#fff" stroke="#4A3B3B" stroke-width="2.4"/><path d="M18 35h12M18 39h8" stroke="#CDB4F5" stroke-width="2.4" stroke-linecap="round"/></svg>
-          </div>
-          <div>
-            <h3>Imprima só o que escolheu e brinque</h3>
-            <p>Sem desperdício: economiza papel e tinta.</p>
-          </div>
+        <li class="passo">
+          <span class="n" aria-hidden="true">3</span>
+          <div><h3>Imprima só o que escolheu e brinque</h3><p>Sai da impressora só o que ela vai usar: economiza papel e tinta.</p></div>
         </li>
       </ol>
       <figure class="figura">
         <img src="images/folha-impressa.svg" width="300" height="360" loading="lazy"
              alt="Exemplo de folha A4 impressa: a boneca Laurinha, três roupinhas com abas de encaixe e acessórios, com linhas tracejadas para recortar">
-        <figcaption>Sai da impressora só a boneca e os looks que ela escolheu. É só recortar e brincar.</figcaption>
+        <figcaption>Uma folha A4 comum. É só recortar e brincar.</figcaption>
       </figure>
     </div>
   </section>
 
   <!-- 4. Destaque emocional -->
-  <section class="emocional" aria-labelledby="emo-t">
-    <div class="wrap center">
+  <section class="bloco emocional" aria-labelledby="emo-t">
+    <div class="wrap">
       <img class="emo-img" src="images/menina-brincando.svg" width="360" height="300" loading="lazy"
            alt="Menina sorridente de cabelo cacheado segurando uma boneca de papel igualzinha a ela e dizendo: Mãe, sou eu!">
-      <h2 id="emo-t">Ela vai se <span class="destaque">ver</span> na boneca.</h2>
-      <p>Cada menina é única — e merece brincar com uma boneca que tenha a cor da pele dela, o cabelo dela, o jeitinho dela. No Ateliê, ela cria uma boneca parecida com ela mesma, com a irmã, com a melhor amiga… ou com a família inteira.</p>
-      <p>É aquele sorriso de <em>“mãe, olha, sou eu!”</em> quando a boneca sai da impressora.</p>
-      <p class="citacao"><span class="fita" aria-hidden="true"></span>Pouco tempo de tela, muito tempo de brincadeira: o app termina no papel.</p>
+      <h2 id="emo-t">Ela vai se ver na boneca.</h2>
+      <p>Toda menina merece uma boneca com a cor da pele dela, o cabelo dela, o jeitinho dela. No Ateliê, ela cria uma boneca parecida com ela mesma, com a irmã, com a melhor amiga ou com a família inteira.</p>
+      <p>E aí vem o “mãe, olha, sou eu!” quando a boneca sai da impressora.</p>
+      <p class="bilhete">Pouco tempo de tela, muito tempo de brincadeira: o app termina no papel.</p>
     </div>
   </section>
 
   <!-- 5. O que você recebe -->
-  <section aria-labelledby="recebe-t">
+  <section class="bloco" aria-labelledby="recebe-t" style="padding-top:72px">
     <div class="wrap">
-      <div class="center">
-        <span class="eyebrow">Tudo incluso</span>
-        <h2 id="recebe-t">O que você recebe</h2>
-      </div>
+      <h2 id="recebe-t">O que você recebe</h2>
+      <p class="lead">Funciona no navegador de qualquer aparelho, sem instalar nada.</p>
       <img class="disp-img" src="images/dispositivos.svg" width="400" height="250" loading="lazy"
            alt="O Ateliê da Boneca aberto no computador, no tablet e no celular, cada um com uma boneca diferente">
-      <ul class="lista papel picote">
-        <li><span class="ck" aria-hidden="true"><svg width="18" height="18"><use href="#check"/></svg></span><span><b>Ateliê da Boneca:</b> bonecas ilimitadas personalizadas</span></li>
-        <li><span class="ck" aria-hidden="true"><svg width="18" height="18"><use href="#check"/></svg></span><span><b>Guarda-Roupa Mágico:</b> provador virtual de roupas</span></li>
-        <li><span class="ck" aria-hidden="true"><svg width="18" height="18"><use href="#check"/></svg></span><span>Funciona no <b>celular, tablet e computador</b></span></li>
-        <li><span class="ck" aria-hidden="true"><svg width="18" height="18"><use href="#check"/></svg></span><span>Imprima <b>quantas vezes quiser</b></span></li>
-        <li><span class="ck" aria-hidden="true"><svg width="18" height="18"><use href="#check"/></svg></span><span><b>Acesso vitalício</b>, com pagamento único e sem mensalidade</span></li>
-        <li><span class="ck" aria-hidden="true"><svg width="18" height="18"><use href="#check"/></svg></span><span>Todas as <b>atualizações futuras</b> inclusas</span></li>
-      </ul>
+      <div class="comprovante">
+        <div class="comprovante-topo"><span>Adicionar ao seu pedido</span><span>Mundo de Papel</span></div>
+        <ul class="itens">
+          <li><span class="ck" aria-hidden="true"><svg width="17" height="17"><use href="#check"/></svg></span><span><b>Ateliê da Boneca:</b> bonecas ilimitadas personalizadas</span></li>
+          <li><span class="ck" aria-hidden="true"><svg width="17" height="17"><use href="#check"/></svg></span><span><b>Guarda-Roupa Mágico:</b> provador virtual de roupas</span></li>
+          <li><span class="ck" aria-hidden="true"><svg width="17" height="17"><use href="#check"/></svg></span><span>Funciona no celular, tablet e computador</span></li>
+          <li><span class="ck" aria-hidden="true"><svg width="17" height="17"><use href="#check"/></svg></span><span>Imprima quantas vezes quiser</span></li>
+          <li><span class="ck" aria-hidden="true"><svg width="17" height="17"><use href="#check"/></svg></span><span>Acesso vitalício, com pagamento único e sem mensalidade</span></li>
+          <li><span class="ck" aria-hidden="true"><svg width="17" height="17"><use href="#check"/></svg></span><span>Todas as atualizações futuras inclusas</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- Depoimentos (PLACEHOLDERS) -->
-  <section aria-labelledby="depo-t" style="padding-top:10px">
-    <div class="wrap largo">
-      <div class="center">
-        <h2 id="depo-t">O que as famílias dizem</h2>
-      </div>
+  <!-- Depoimentos (PLACEHOLDERS — substitua por depoimentos reais, com autorização) -->
+  <section class="bloco" aria-labelledby="depo-t" style="padding-top:20px">
+    <div class="wrap depos-wrap">
+      <h2 id="depo-t">O que as famílias dizem</h2>
       <div class="depos">
-        <!-- SUBSTITUA pelos depoimentos reais (texto + nome + cidade/foto com autorização) -->
-        <figure class="depo" style="margin:0">
-          <blockquote class="placeholder" style="margin:0">[Depoimento real aqui]</blockquote>
-          <figcaption class="autor"><span class="avatar" aria-hidden="true">?</span> [Nome, cidade]</figcaption>
-        </figure>
-        <figure class="depo" style="margin:0">
-          <blockquote class="placeholder" style="margin:0">[Depoimento real aqui]</blockquote>
-          <figcaption class="autor"><span class="avatar" aria-hidden="true">?</span> [Nome, cidade]</figcaption>
-        </figure>
-        <figure class="depo" style="margin:0">
-          <blockquote class="placeholder" style="margin:0">[Depoimento real aqui]</blockquote>
-          <figcaption class="autor"><span class="avatar" aria-hidden="true">?</span> [Nome, cidade]</figcaption>
-        </figure>
+        <figure class="depo"><blockquote>[Depoimento real aqui]</blockquote><figcaption><span class="avatar" aria-hidden="true"></span>[Nome, cidade]</figcaption></figure>
+        <figure class="depo"><blockquote>[Depoimento real aqui]</blockquote><figcaption><span class="avatar" aria-hidden="true"></span>[Nome, cidade]</figcaption></figure>
+        <figure class="depo"><blockquote>[Depoimento real aqui]</blockquote><figcaption><span class="avatar" aria-hidden="true"></span>[Nome, cidade]</figcaption></figure>
       </div>
     </div>
   </section>
 
   <!-- 6. Bloco de preço -->
-  <section aria-labelledby="preco-t" id="oferta">
+  <section class="bloco" aria-labelledby="preco-t" id="oferta" style="padding-top:28px">
     <div class="wrap">
-      <div class="preco-card papel">
-        <span class="selo-topo">Oferta exclusiva pós-compra</span>
-        <h2 id="preco-t" class="produto">Ateliê da Boneca + Guarda-Roupa Mágico</h2>
-        <p class="de">De <s aria-label="sessenta e sete reais">R$67</s> por apenas</p>
-        <p class="por"><span class="valor"><sup>R$</sup>37</span></p>
-        <span class="selo-pag"><svg width="16" height="16" aria-hidden="true"><use href="#cadeado"/></svg> Pagamento único • Acesso vitalício</span>
+      <div class="preco">
+        <span class="faixa">Só nesta página</span>
+        <h2 id="preco-t">Ateliê da Boneca + Guarda-Roupa Mágico</h2>
+        <p class="de">De <s>R$67</s> por apenas</p>
+        <p class="valor"><sup>R$</sup>37</p>
+        <span class="selo-pag">Pagamento único • Acesso vitalício</span>
         <a class="btn" data-link="LINK_UPSELL_37" href="#">SIM, QUERO O ATELIÊ DA BONECA</a>
         <button type="button" class="link-nao" data-recusar>Não, obrigada. Prefiro continuar só com as bonecas impressas.</button>
       </div>
@@ -397,15 +449,14 @@
   </section>
 
   <!-- 7. Garantia -->
-  <section aria-labelledby="gar-t" style="padding-top:8px">
+  <section class="bloco" aria-labelledby="gar-t" style="padding-top:0">
     <div class="wrap">
-      <div class="garantia papel picote">
-        <svg viewBox="0 0 120 120" width="104" height="104" role="img" aria-label="Selo de garantia de 7 dias">
+      <div class="garantia">
+        <svg viewBox="0 0 120 120" width="96" height="96" role="img" aria-label="Selo de garantia de 7 dias">
           <path d="M60 4l9 8 12-3 5 11 12 3 0 12 9 9-5 11 5 11-9 9 0 12-12 3-5 11-12-3-9 8-9-8-12 3-5-11-12-3 0-12-9-9 5-11-5-11 9-9 0-12 12-3 5-11 12 3z" fill="#CDB4F5" stroke="#4A3B3B" stroke-width="2"/>
           <circle cx="60" cy="60" r="38" fill="#FFF8F0" stroke="#4A3B3B" stroke-width="2" stroke-dasharray="4 4"/>
-          <text x="60" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="34" fill="#4A3B3B">7</text>
-          <text x="60" y="82" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#4A3B3B">DIAS</text>
-          <text x="60" y="42" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="9" fill="#4A3B3B">GARANTIA</text>
+          <text x="60" y="66" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="36" fill="#4A3B3B">7</text>
+          <text x="60" y="84" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#4A3B3B">dias</text>
         </svg>
         <div>
           <h2 id="gar-t">Garantia de 7 dias</h2>
@@ -416,43 +467,28 @@
   </section>
 
   <!-- 8. FAQ -->
-  <section aria-labelledby="faq-t">
+  <section class="bloco" aria-labelledby="faq-t" style="padding-top:8px">
     <div class="wrap">
-      <div class="center"><h2 id="faq-t">Perguntas frequentes</h2></div>
+      <h2 id="faq-t">Perguntas frequentes</h2>
       <div class="faq">
-        <details>
-          <summary>Preciso pagar todo mês?</summary>
-          <div class="resp">Não. O pagamento é único e o acesso é para sempre.</div>
-        </details>
-        <details>
-          <summary>Funciona em qual aparelho?</summary>
-          <div class="resp">Em qualquer celular, tablet ou computador com navegador.</div>
-        </details>
-        <details>
-          <summary>Preciso de impressora especial?</summary>
-          <div class="resp">Não. Funciona com qualquer impressora comum, em papel A4.</div>
-        </details>
-        <details>
-          <summary>Como recebo o acesso?</summary>
-          <div class="resp">Por e-mail, logo após a confirmação.</div>
-        </details>
-        <details>
-          <summary>Minha filha vai ficar mais tempo na tela?</summary>
-          <div class="resp">Não. A criação leva poucos minutos e a brincadeira acontece no papel.</div>
-        </details>
+        <details><summary>Preciso pagar todo mês?</summary><div class="resp">Não. O pagamento é único e o acesso é para sempre.</div></details>
+        <details><summary>Funciona em qual aparelho?</summary><div class="resp">Em qualquer celular, tablet ou computador com navegador.</div></details>
+        <details><summary>Preciso de impressora especial?</summary><div class="resp">Não. Funciona com qualquer impressora comum, em papel A4.</div></details>
+        <details><summary>Como recebo o acesso?</summary><div class="resp">Por e-mail, logo após a confirmação.</div></details>
+        <details><summary>Minha filha vai ficar mais tempo na tela?</summary><div class="resp">Não. A criação leva poucos minutos e a brincadeira acontece no papel.</div></details>
       </div>
     </div>
   </section>
 
   <!-- 9. CTA final -->
-  <section aria-labelledby="final-t" style="padding-top:10px">
+  <section class="bloco" aria-labelledby="final-t" style="padding-top:12px">
     <div class="wrap">
-      <div class="preco-card papel">
-        <span class="selo-topo">Última chance nesta página</span>
-        <h2 id="final-t" class="produto">Ateliê da Boneca + Guarda-Roupa Mágico</h2>
-        <p class="de">De <s aria-label="sessenta e sete reais">R$67</s> por apenas</p>
-        <p class="por"><span class="valor"><sup>R$</sup>37</span></p>
-        <span class="selo-pag"><svg width="16" height="16" aria-hidden="true"><use href="#cadeado"/></svg> Pagamento único • Acesso vitalício</span>
+      <div class="preco">
+        <span class="faixa">Só nesta página</span>
+        <h2 id="final-t">Ateliê da Boneca + Guarda-Roupa Mágico</h2>
+        <p class="de">De <s>R$67</s> por apenas</p>
+        <p class="valor"><sup>R$</sup>37</p>
+        <span class="selo-pag">Pagamento único • Acesso vitalício</span>
         <a class="btn" data-link="LINK_UPSELL_37" href="#">SIM, QUERO O ATELIÊ DA BONECA</a>
         <button type="button" class="link-nao" data-recusar>Não, obrigada. Prefiro continuar só com as bonecas impressas.</button>
       </div>
@@ -462,9 +498,8 @@
 
 <footer>
   <div class="wrap">
-    <svg width="44" height="28" viewBox="0 0 64 40" style="margin:0 auto 8px" aria-hidden="true"><use href="#tesoura"/></svg>
-    Mundo de Papel • Ateliê da Boneca<br>
-    Brincadeira que começa na tela e termina no papel.
+    <svg width="40" height="26" viewBox="0 0 64 40" aria-hidden="true"><use href="#tesoura"/></svg>
+    Mundo de Papel. Brincadeira que começa na tela e termina no papel.
   </div>
 </footer>
 
@@ -472,11 +507,10 @@
 <dialog id="downsell" aria-labelledby="ds-t" aria-describedby="ds-d">
   <div class="modal">
     <button type="button" class="fechar" data-fechar aria-label="Fechar e voltar para a oferta">×</button>
-    <svg width="70" height="110" viewBox="0 0 100 160" style="--pele:#C68A62;--cabelo:#3B2A24;--roupa:#CDB4F5;margin:0 auto 8px" aria-hidden="true"><use href="#boneca"/></svg>
     <h2 id="ds-t">Tudo bem! Que tal só o Ateliê da Boneca?</h2>
-    <p id="ds-d">Fique com o criador de bonecas personalizadas por apenas <strong>R$19</strong>, com pagamento único.</p>
-    <p class="preco-mini"><sup>R$</sup>19</p>
-    <span class="selo-pag" style="margin-bottom:18px">Pagamento único</span>
+    <p id="ds-d">Fique com o criador de bonecas personalizadas por apenas R$19, com pagamento único.</p>
+    <p class="valor"><sup>R$</sup>19</p>
+    <span class="selo-pag">Pagamento único</span>
     <a class="btn" data-link="LINK_DOWNSELL_19" href="#">QUERO O ATELIÊ POR R$19</a>
     <a class="link-nao" data-link="LINK_RECUSAR" href="#">Não, obrigada. Ir para meu acesso.</a>
   </div>
@@ -484,33 +518,47 @@
 
 <script>
 (function(){
+  /* Links de compra */
   var links = { LINK_UPSELL_37: LINK_UPSELL_37, LINK_DOWNSELL_19: LINK_DOWNSELL_19, LINK_RECUSAR: LINK_RECUSAR };
-
-  // Preserva parâmetros da URL (UTMs / IDs da plataforma de checkout) ao repassar para os links
-  var qs = window.location.search;
-  function comParametros(url){
-    if(!qs || !url) return url;
-    return url + (url.indexOf('?') > -1 ? '&' : '?') + qs.slice(1);
-  }
-
+  var qs = window.location.search; // repassa UTMs/IDs do checkout
+  function comParametros(url){ return (!qs || !url) ? url : url + (url.indexOf('?') > -1 ? '&' : '?') + qs.slice(1); }
   document.querySelectorAll('[data-link]').forEach(function(el){
     var url = links[el.getAttribute('data-link')];
     if(url) el.setAttribute('href', comParametros(url));
   });
 
-  // WhatsApp
+  /* WhatsApp */
   document.querySelectorAll('[data-whats-num]').forEach(function(el){ el.textContent = WHATSAPP_NUMERO; });
   document.querySelectorAll('[data-whats]').forEach(function(el){
-    if(WHATSAPP_LINK){ el.href = WHATSAPP_LINK; el.target = '_blank'; el.rel = 'noopener'; }
-    else { el.removeAttribute('href'); }
+    if(WHATSAPP_LINK){ el.href = WHATSAPP_LINK; el.target = '_blank'; el.rel = 'noopener'; } else { el.removeAttribute('href'); }
   });
 
-  // Modal de downsell
+  /* Ateliê interativo do topo */
+  var boneca = document.getElementById('boneca');
+  var form = document.querySelector('.controles');
+  // nomes acessíveis para as bolinhas de cor
+  form.querySelectorAll('.cor').forEach(function(c){
+    var input = c.previousElementSibling;
+    if(input && !input.getAttribute('aria-label')) input.setAttribute('aria-label', c.title);
+  });
+  function nome(grupo){ var i = form.querySelector('input[name="'+grupo+'"]:checked'); return i.getAttribute('data-nome') || i.value; }
+  function descrever(){
+    boneca.setAttribute('aria-label', 'Boneca de pele ' + nome('pele') + ', cabelo ' + nome('cabelo') + ' ' + nome('penteado') + ' e ' + nome('roupa'));
+  }
+  form.addEventListener('change', function(e){
+    var input = e.target, grupo = input.closest('.opcoes');
+    if(grupo.hasAttribute('data-penteado')) boneca.setAttribute('data-penteado', input.value);
+    else boneca.style.setProperty(grupo.getAttribute('data-var'), input.value);
+    boneca.classList.remove('pop'); void boneca.getBoundingClientRect(); boneca.classList.add('pop');
+    descrever();
+  });
+
+  /* Modal de downsell */
   var modal = document.getElementById('downsell');
   document.querySelectorAll('[data-recusar]').forEach(function(btn){
     btn.addEventListener('click', function(){
-      if(typeof modal.showModal === 'function'){ modal.showModal(); }
-      else { window.location.href = comParametros(LINK_RECUSAR); } // navegadores muito antigos
+      if(typeof modal.showModal === 'function') modal.showModal();
+      else window.location.href = comParametros(LINK_RECUSAR);
     });
   });
   modal.querySelector('[data-fechar]').addEventListener('click', function(){ modal.close(); });
