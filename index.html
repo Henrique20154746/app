@@ -7,6 +7,8 @@
 <meta name="description" content="Oferta exclusiva para quem acabou de comprar o Mundo de Papel: crie bonecas personalizadas e imprima na hora. Pagamento único, acesso vitalício.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFF8F0">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -136,6 +138,10 @@
   .passo h3{font-size:var(--t-2);margin:6px 0 4px}
   .passo p{color:var(--texto-suave)}
   .foto-papel{width:100%;height:auto;margin:22px 0 8px;border-radius:22px;border:6px solid var(--papel);box-shadow:var(--sombra-papel);transform:rotate(-1deg)}
+  .passo-img{width:100%;height:auto;margin-top:14px;border-radius:18px;box-shadow:var(--sombra-papel)}
+  .passo-img.recorte{max-width:260px;border-radius:0;box-shadow:none;margin-top:4px}
+  .oferta-img{width:100%;max-width:420px;height:auto;margin:0 auto 34px;border-radius:22px;border:6px solid var(--papel);box-shadow:var(--sombra-papel);transform:rotate(1deg)}
+  .modal-icone{width:84px;height:84px;margin:0 auto 12px;border-radius:22px}
   .figura{margin:40px auto 0;max-width:340px}
   .figura img{border-radius:18px;box-shadow:var(--sombra-papel)}
   .figura img{width:100%;height:auto}
@@ -368,33 +374,35 @@
   <section class="bloco" aria-labelledby="como-t" style="padding-top:8px">
     <div class="wrap">
       <h2 id="como-t">Como funciona</h2>
-      <picture>
-        <source srcset="images/mae-e-filha.webp" type="image/webp">
-        <img class="foto-papel" src="images/mae-e-filha.jpg" width="800" height="800" loading="lazy" decoding="async"
-             alt="Ilustração de mãe e filha no sofá: a menina escolhe a cor da pele, do cabelo e a roupa da boneca no tablet, enquanto a impressora ao lado imprime a boneca">
-      </picture>
       <ol class="passos">
         <li class="passo">
           <span class="n" aria-hidden="true">1</span>
-          <div><h3>Monte a boneca</h3><p>Escolha tom de pele, cabelo, olhos e nome.</p></div>
+          <div><h3>Monte a boneca</h3><p>Escolha tom de pele, cabelo, olhos e nome.</p>
+          <picture>
+            <source srcset="images/app-escolher-cabelo.webp" type="image/webp">
+            <img class="passo-img recorte" src="images/app-escolher-cabelo.png" width="700" height="700" loading="lazy" decoding="async"
+                 alt="Dedo de uma criança tocando no celular para escolher o cabelo cacheado castanho da boneca no Ateliê da Boneca">
+          </picture></div>
         </li>
         <li class="passo">
           <span class="n" aria-hidden="true">2</span>
-          <div><h3>Vista com o Guarda-Roupa Mágico</h3><p>Teste os looks na tela, sem gastar papel.</p></div>
+          <div><h3>Vista com o Guarda-Roupa Mágico</h3><p>Teste os looks na tela, sem gastar papel.</p>
+          <picture>
+            <source srcset="images/guarda-roupa-tablet.webp" type="image/webp">
+            <img class="passo-img" src="images/guarda-roupa-tablet.jpg" width="900" height="675" loading="lazy" decoding="async"
+                 alt="Tela do Guarda-Roupa Mágico no tablet: a boneca à esquerda e, à direita, opções de roupa como vestido de bailarina, biquíni, pijama, fantasia de fada e casaco de inverno">
+          </picture></div>
         </li>
         <li class="passo">
           <span class="n" aria-hidden="true">3</span>
-          <div><h3>Imprima só o que escolheu e brinque</h3><p>Sai da impressora só o que ela vai usar: economiza papel e tinta.</p></div>
+          <div><h3>Imprima só o que escolheu e brinque</h3><p>Sai da impressora só o que ela vai usar: economiza papel e tinta.</p>
+          <picture>
+            <source srcset="images/imprimir-e-recortar.webp" type="image/webp">
+            <img class="passo-img" src="images/imprimir-e-recortar.jpg" width="800" height="800" loading="lazy" decoding="async"
+                 alt="Mãos de uma criança recortando um vestido rosa de papel ao lado da folha impressa com a boneca e suas roupinhas, com o app aberto no celular">
+          </picture></div>
         </li>
       </ol>
-      <figure class="figura">
-        <picture>
-        <source srcset="images/bonecas-recortadas.webp" type="image/webp">
-        <img src="images/bonecas-recortadas.jpg" width="800" height="1035" loading="lazy" decoding="async"
-             alt="Três bonecas de papel recortadas, de tons de pele e cabelos diferentes, com vestidos, saia, camiseta, coroa e bolsinha de papel com abas de encaixe, ao lado de uma tesoura infantil">
-      </picture>
-        <figcaption>Tudo sai numa folha A4 comum. É só recortar e brincar.</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -449,6 +457,11 @@
   <!-- 6. Bloco de preço -->
   <section class="bloco" aria-labelledby="preco-t" id="oferta" style="padding-top:28px">
     <div class="wrap">
+      <picture>
+            <source srcset="images/folha-e-app.webp" type="image/webp">
+            <img class="oferta-img" src="images/folha-e-app.jpg" width="800" height="800" loading="lazy" decoding="async"
+                 alt="O Ateliê da Boneca aberto no celular ao lado da folha impressa com a boneca, vestidos, shorts, sapatos e acessórios, enquanto uma criança recorta um vestido xadrez">
+          </picture>
       <div class="preco">
         <span class="faixa">Só nesta página</span>
         <h2 id="preco-t">Ateliê da Boneca + Guarda-Roupa Mágico</h2>
@@ -520,6 +533,7 @@
 <dialog id="downsell" aria-labelledby="ds-t" aria-describedby="ds-d">
   <div class="modal">
     <button type="button" class="fechar" data-fechar aria-label="Fechar e voltar para a oferta">×</button>
+    <img class="modal-icone" src="images/icone-atelie.webp" width="84" height="84" alt="" loading="lazy">
     <h2 id="ds-t">Tudo bem! Que tal só o Ateliê da Boneca?</h2>
     <p id="ds-d">Fique com o criador de bonecas personalizadas por apenas R$19, com pagamento único.</p>
     <p class="valor"><sup>R$</sup>19</p>
