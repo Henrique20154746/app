@@ -102,7 +102,7 @@
   .hero{padding-top:30px;text-align:center;overflow:hidden}
   .hero h1 em{font-style:normal;color:#B8405C}
   .hero .sub{font-size:1.08rem;color:var(--texto-suave);margin-bottom:24px}
-  .mockup-area{position:relative;margin:6px auto 28px;max-width:330px}
+  .mockup-area{position:relative;margin:6px auto 24px;max-width:360px}
   .mockup-area .blob{position:absolute;inset:8% -6% 4%;background:var(--lilas-claro);border-radius:46% 54% 50% 50%/55% 48% 52% 45%;z-index:0}
   .mockup-area svg.phone{position:relative;z-index:1;margin:0 auto;width:72%;filter:drop-shadow(0 18px 24px rgba(74,59,59,.22))}
   .deco{position:absolute;z-index:2;pointer-events:none}
@@ -112,6 +112,13 @@
   .deco.tes{bottom:4%;right:2%;width:54px;transform:rotate(-18deg)}
   .float{animation:flutua 4s ease-in-out infinite}
   @keyframes flutua{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(8deg)}}
+
+  .hero-img{position:relative;z-index:1;width:100%;height:auto;margin:0 auto}
+  .figura{margin:30px auto 0;max-width:300px;text-align:center}
+  .figura img{width:100%;height:auto}
+  .figura figcaption{font-size:.95rem;color:var(--texto-suave);margin-top:6px;font-weight:600}
+  .emo-img{width:100%;max-width:400px;height:auto;margin:0 auto 26px;border-radius:28px;box-shadow:var(--sombra)}
+  .disp-img{width:100%;max-width:440px;height:auto;margin:18px auto 0}
 
   /* ---------- Passos ---------- */
   .passos{display:grid;gap:18px;margin-top:26px;counter-reset:p}
@@ -260,48 +267,8 @@
 
       <div class="mockup-area">
         <div class="blob" aria-hidden="true"></div>
-        <svg class="deco s1 float" aria-hidden="true"><use href="#estrela"/></svg>
-        <svg class="deco s2 float" style="animation-delay:-1.5s" aria-hidden="true"><use href="#brilho"/></svg>
-        <svg class="deco s3 float" style="animation-delay:-2.5s" aria-hidden="true"><use href="#estrela"/></svg>
-        <svg class="deco tes" viewBox="0 0 64 40" aria-hidden="true"><use href="#tesoura"/></svg>
-
-        <!-- Mockup do celular com o app -->
-        <svg class="phone" viewBox="0 0 240 480" role="img" aria-labelledby="mk-t mk-d">
-          <title id="mk-t">Celular mostrando o Ateliê da Boneca</title>
-          <desc id="mk-d">Tela do aplicativo com uma boneca sendo montada: ao centro a boneca de vestido rosa e, abaixo, opções de tom de pele, cor do cabelo e roupas, além do botão Imprimir.</desc>
-          <rect x="4" y="4" width="232" height="472" rx="34" fill="#4A3B3B"/>
-          <rect x="14" y="14" width="212" height="452" rx="26" fill="#FFF8F0"/>
-          <rect x="92" y="22" width="56" height="12" rx="6" fill="#4A3B3B"/>
-          <!-- topo do app -->
-          <text x="120" y="62" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="15" fill="#4A3B3B">Ateliê da Boneca</text>
-          <rect x="70" y="70" width="100" height="18" rx="9" fill="#EFE6FD"/>
-          <text x="120" y="83" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="10" fill="#4A3B3B">Nome: Laurinha</text>
-          <!-- palco -->
-          <rect x="30" y="96" width="180" height="186" rx="18" fill="#FFFFFF" stroke="#F9C6D3" stroke-width="2" stroke-dasharray="6 5"/>
-          <svg x="70" y="104" width="100" height="170" viewBox="0 0 100 160" style="--pele:#C68A62;--cabelo:#3B2A24;--roupa:#F9C6D3"><use href="#boneca"/></svg>
-          <path d="M184 112l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#CDB4F5"/>
-          <path d="M48 250l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#FFD66B"/>
-          <!-- seletores -->
-          <g font-family="Nunito, sans-serif" font-weight="800" font-size="10" fill="#4A3B3B">
-            <text x="30" y="304">Pele</text>
-            <text x="30" y="340">Cabelo</text>
-            <text x="30" y="376">Roupa</text>
-          </g>
-          <g stroke="#4A3B3B" stroke-width="1.2">
-            <circle cx="86" cy="300" r="10" fill="#F6D7C3"/><circle cx="112" cy="300" r="10" fill="#E2B08C"/>
-            <circle cx="138" cy="300" r="10" fill="#C68A62" stroke-width="3"/><circle cx="164" cy="300" r="10" fill="#8D5B3F"/><circle cx="190" cy="300" r="10" fill="#5C3A2A"/>
-            <circle cx="86" cy="336" r="10" fill="#F4D27A"/><circle cx="112" cy="336" r="10" fill="#B5652E"/>
-            <circle cx="138" cy="336" r="10" fill="#3B2A24" stroke-width="3"/><circle cx="164" cy="336" r="10" fill="#D9534F"/><circle cx="190" cy="336" r="10" fill="#CDB4F5"/>
-          </g>
-          <g>
-            <rect x="76" y="360" width="26" height="26" rx="7" fill="#F9C6D3" stroke="#4A3B3B" stroke-width="2.4"/>
-            <rect x="108" y="360" width="26" height="26" rx="7" fill="#CDB4F5" stroke="#4A3B3B" stroke-width="1.2"/>
-            <rect x="140" y="360" width="26" height="26" rx="7" fill="#FFD66B" stroke="#4A3B3B" stroke-width="1.2"/>
-            <rect x="172" y="360" width="26" height="26" rx="7" fill="#9FD1B7" stroke="#4A3B3B" stroke-width="1.2"/>
-          </g>
-          <rect x="30" y="404" width="180" height="40" rx="14" fill="#FF7A6B"/>
-          <text x="120" y="429" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#4A3B3B">🖨️ Imprimir boneca</text>
-        </svg>
+        <img class="hero-img" src="images/hero-app.svg" width="360" height="410" fetchpriority="high"
+             alt="Celular com o Ateliê da Boneca aberto, montando a boneca Laurinha com pele e cabelo escolhidos, e a mesma boneca já impressa e recortada ao lado">
       </div>
 
       <a class="btn pulse" data-link="LINK_UPSELL_37" href="#">
@@ -350,17 +317,19 @@
           </div>
         </li>
       </ol>
+      <figure class="figura">
+        <img src="images/folha-impressa.svg" width="300" height="360" loading="lazy"
+             alt="Exemplo de folha A4 impressa: a boneca Laurinha, três roupinhas com abas de encaixe e acessórios, com linhas tracejadas para recortar">
+        <figcaption>Sai da impressora só a boneca e os looks que ela escolheu. É só recortar e brincar.</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- 4. Destaque emocional -->
   <section class="emocional" aria-labelledby="emo-t">
     <div class="wrap center">
-      <div class="trio" role="img" aria-label="Três bonecas de papel diferentes, com tons de pele e cabelos variados, lado a lado como irmãs ou amigas">
-        <svg viewBox="0 0 100 160" style="--pele:#F6D7C3;--cabelo:#F4D27A;--roupa:#CDB4F5" aria-hidden="true"><use href="#boneca"/></svg>
-        <svg viewBox="0 0 100 160" style="--pele:#8D5B3F;--cabelo:#2A1D18;--roupa:#FF7A6B" aria-hidden="true"><use href="#boneca"/></svg>
-        <svg viewBox="0 0 100 160" style="--pele:#E2B08C;--cabelo:#B5652E;--roupa:#9FD1B7" aria-hidden="true"><use href="#boneca"/></svg>
-      </div>
+      <img class="emo-img" src="images/menina-brincando.svg" width="360" height="300" loading="lazy"
+           alt="Menina sorridente de cabelo cacheado segurando uma boneca de papel igualzinha a ela e dizendo: Mãe, sou eu!">
       <h2 id="emo-t">Ela vai se <span class="destaque">ver</span> na boneca.</h2>
       <p>Cada menina é única — e merece brincar com uma boneca que tenha a cor da pele dela, o cabelo dela, o jeitinho dela. No Ateliê, ela cria uma boneca parecida com ela mesma, com a irmã, com a melhor amiga… ou com a família inteira.</p>
       <p>É aquele sorriso de <em>“mãe, olha, sou eu!”</em> quando a boneca sai da impressora.</p>
@@ -375,6 +344,8 @@
         <span class="eyebrow">Tudo incluso</span>
         <h2 id="recebe-t">O que você recebe</h2>
       </div>
+      <img class="disp-img" src="images/dispositivos.svg" width="400" height="250" loading="lazy"
+           alt="O Ateliê da Boneca aberto no computador, no tablet e no celular, cada um com uma boneca diferente">
       <ul class="lista papel picote">
         <li><span class="ck" aria-hidden="true"><svg width="18" height="18"><use href="#check"/></svg></span><span><b>Ateliê da Boneca:</b> bonecas ilimitadas personalizadas</span></li>
         <li><span class="ck" aria-hidden="true"><svg width="18" height="18"><use href="#check"/></svg></span><span><b>Guarda-Roupa Mágico:</b> provador virtual de roupas</span></li>
